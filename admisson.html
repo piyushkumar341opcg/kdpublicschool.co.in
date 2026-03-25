@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission - KD PUBLIC SCHOOL</title>
+</head>
+<body>
+    <nav class="yuru-nav">
+        <div class="nav-container">
+            <img class="gty" src="WhatsApp Image 2026-01-20 at 18.42.23.jpeg" alt="Logo">
+            <div class="dash-logo">
+                K.D PUBLIC SCHOOL
+            </div>
+            
+            <input type="checkbox" id="menu-control" class="menu-control">
+            
+            <label for="menu-control" class="hamburger-btn">
+                <span class="line t"></span>
+                <span class="line m"></span>
+                <span class="line b"></span>
+            </label>
+
+            <div class="full-screen-menu">
+                <div class="menu-bg-shape"></div>
+                <ul class="menu-links">
+                    <li><a href="index.html" data-text="Home">Home</a></li>
+                    <li><a href="about.html" data-text="About">About</a></li>
+                    <li><a href="result.html" data-text="Result">Result</a></li>
+                    <li><a href="web developers.html" data-text="Developers">Developers</a></li>
+                    <li><a href="admisson.html" data-text="Apply Now" class="apply-link">Apply Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="admission-hero">
+        <div class="overlay"></div>
+        <div class="content">
+            <p class="subtitle">Session 2026-2027</p>
+            <h1>Join Our School<br>Apply for Admission</h1>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="form-container reveal-up">
+            <h2 class="form-title">Student Admission Form</h2>
+            <p class="form-subtitle">Please fill out the details carefully. Our team will contact you shortly.</p>
+            
+            <form id="admissionForm">
+                <div class="input-grid">
+                    
+                    <div class="input-group full-width">
+                        <label>Student Passport Photo</label>
+                        <div class="photo-upload-box">
+                            <input type="file" id="studentPhoto" accept="image/*" required onchange="previewPhoto(event)">
+                            <div class="preview-container">
+                                <img id="photoPreview" alt="Photo Preview">
+                                <p id="photoPlaceholder">Select a photo to preview</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Student's Full Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Class Applying For</label>
+                        <select id="classApplied" required>
+                            <option value="" disabled selected>Select Class</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="L.K.G">L.K.G</option>
+                            <option value="U.K.G">U.K.G</option>
+                            <option value="Class 1">Class 1</option>
+                            <option value="Class 2">Class 2</option>
+                            <option value="Class 3">Class 3</option>
+                            <option value="Class 4">Class 4</option>
+                            <option value="Class 5">Class 5</option>
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 10">Class 10</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Father's/Guardian's Name</label>
+                        <input type="text" id="parentName" placeholder="Enter parent name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="contactNumber" placeholder="+91" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Email Address (Optional)</label>
+                        <input type="email" id="email" placeholder="example@gmail.com">
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Residential Address</label>
+                        <textarea id="address" rows="3" placeholder="Enter full address" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Submit Application ↗</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-contact-bar">
+            <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <div class="contact-text">
+                    <span class="contact-label">Call Us</span>
+                    <span class="contact-info">+918969447964</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <div class="contact-text">
+                    <span class="contact-label">Email Us</span>
+                    <span class="contact-info">kdpspachraur@gmail.com</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div class="contact-text">
+                    <span class="contact-label">Visit Us</span>
+                    <span class="contact-info">Amnour-Traiya Road, City Pacraur, India (Bihar-Saran)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main-grid">
+            <div class="footer-brand-column">
+                <h2 class="footer-logo-text">K.D PUBLIC SCHOOL</h2>
+                <p class="footer-description">We provide quality Education since 2017</p>
+                <div class="newsletter-nothing">
+                    <input type="email" placeholder="Enter your email" class="email-input">
+                    <button class="lucy-btn">Sign in</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 KD PUBLIC SCHOOL. By L.S.P.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Preview the photo before sending
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('photoPreview');
+            const placeholder = document.getElementById('photoPlaceholder');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Send form data to Messaging App
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get all values
+            const name = document.getElementById('studentName').value;
+            const dob = document.getElementById('dob').value;
+            const gender = document.getElementById('gender').value;
+            const classReq = document.getElementById('classApplied').value;
+            const parent = document.getElementById('parentName').value;
+            const phone = document.getElementById('contactNumber').value;
+            const addr = document.getElementById('address').value;
+
+            // Target number from your footer
+            const myNumber = "8969447964";
+
+            // Create formatted text for the message
+            // Note: %0A creates a new line in most messaging apps
+            const smsText = `NEW ADMISSION REQUEST%0A`
+                + `-----------------------%0A`
+                + `Student: ${name}%0A`
+                + `DOB: ${dob}%0A`
+                + `Gender: ${gender}%0A`
+                + `Class: ${classReq}%0A`
+                + `Parent: ${parent}%0A`
+                + `Phone: ${phone}%0A`
+                + `Address: ${addr}%0A`
+                + `-----------------------%0A`
+                + `Please attach the photo manually.`;
+
+            // Detect if iPhone or Android to use correct separator (? vs &)
+            const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const separator = isApple ? '&' : '?';
+
+            // Open the message app
+            window.location.href = `sms:${myNumber}${separator}body=${smsText}`;
+        });
+    </script>
+
+<style>
+    /* ========== CORE STYLES ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    body { background: #050f10; color: white; overflow-x: hidden; }
+    
+    .yuru-nav { position: fixed; top: 0; width: 100%; height: 80px; background: linear-gradient(45deg, rgb(7, 34, 37), transparent); z-index: 9999; display: flex; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .nav-container { width: 90%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .gty { height: 70px; border-radius: 99px; }
+    .dash-logo { font-size: 30px; font-weight: 700; background:linear-gradient(90deg,#beb85c,#ddffa7); -webkit-background-clip:text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
+    
+    .menu-control { display: none; }
+    .hamburger-btn { position: relative; z-index: 10001; width: 35px; height: 25px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+    .line { display: block; width: 100%; height: 3px; background: #ffffff; border-radius: 10px; transition: 0.4s; }
+    
+    .full-screen-menu { position: fixed; top: 0; right: 0; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; padding: 15px; width: 100%; height: fit-content; background:rgba(255, 255, 255, 0.9); display: flex; backdrop-filter: blur(10px); align-items: center; justify-content: center; clip-path: circle(0% at 92% 5%); transition: clip-path 0.8s; z-index: 10000; }
+    .menu-control:checked ~ .full-screen-menu { clip-path: circle(150% at 92% 5%); }
+    
+    .menu-links { list-style: none; text-align: center; }
+    .menu-links li { margin: 25px 0; opacity: 0; transform: translateY(30px); transition: 0.4s; }
+    .menu-control:checked ~ .full-screen-menu li { opacity: 1; transform: translateY(0); }
+    .menu-links a { text-decoration: none; font-size: 2.5rem; font-weight: 800; color: #000; position: relative; }
+    .apply-link { background: #3a86ff; color: #ffffff !important; padding: 10px 40px; border-radius: 50px; font-size: 1.5rem !important; }
+
+    /* ========== ADMISSION HERO ========== */
+    .admission-hero { position: relative; height: 50vh; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #050f10, #1a2a3a); border-bottom: 2px solid #3a86ff; margin-top: 80px; }
+    .admission-hero .content h1 { font-size: 3.5rem; line-height: 1.2; background:linear-gradient(90deg,#e5feff,#fdfb8c, rgb(255, 62, 3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .subtitle { background: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; display: inline-block; margin-bottom: 15px; }
+
+    /* ========== ADMISSION FORM ========== */
+    .form-section { padding: 80px 8%; display: flex; justify-content: center; background: linear-gradient(rgba(255, 255, 255, 0.05), transparent); }
+    .form-container { background: rgb(20, 20, 20); border-radius: 25px; padding: 50px; border: 1px solid rgba(255,255,255,0.1); width: 100%; max-width: 900px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .form-title { font-size: 2.5rem; text-align: center; margin-bottom: 10px; background:linear-gradient(90deg,#ffea00,#00f2ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .form-subtitle { text-align: center; color: rgba(255,255,255,0.6); margin-bottom: 40px; }
+    
+    .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .input-group { display: flex; flex-direction: column; }
+    .full-width { grid-column: 1 / -1; }
+    
+    .input-group label { font-size: 0.9rem; color: #ffbe0b; margin-bottom: 8px; font-weight: bold; }
+    .input-group input, .input-group select, .input-group textarea { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px 20px; border-radius: 15px; color: white; outline: none; transition: 0.3s; }
+    .input-group input:focus { border-color: #00f2ff; background: rgba(255, 255, 255, 0.1); }
+    
+    /* NEW PHOTO UPLOAD UI */
+    .photo-upload-box { border: 2px dashed rgba(255, 255, 255, 0.2); padding: 30px; border-radius: 20px; text-align: center; background: rgba(0,0,0,0.2); transition: 0.3s; }
+    .photo-upload-box:hover { border-color: #ffbe0b; background: rgba(255,255,255,0.03); }
+    .preview-container { margin-top: 15px; min-height: 100px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    #photoPreview { display: none; max-width: 150px; border-radius: 15px; border: 3px solid #00f2ff; box-shadow: 0 0 20px rgba(0, 242, 255, 0.3); }
+    #photoPlaceholder { color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+
+    .submit-btn { background: #ffbe0b; color: #000; border: none; padding: 18px 40px; border-radius: 50px; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: 0.4s; width: 100%; margin-top: 30px; }
+    .submit-btn:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255, 190, 11, 0.4); background: #ffcf40; }
+
+    /* ========== FOOTER ========== */
+    footer { background: #050f10; padding: 100px 8% 40px 8%; border-top: 4px solid #ffbe0b; }
+    .footer-contact-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; background: rgba(255, 255, 255, 0.03); padding: 40px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 80px; }
+    .contact-item { display: flex; align-items: center; gap: 20px; }
+    .contact-icon { font-size: 2rem; }
+    .contact-label { display: block; font-size: 0.8rem; color: #ffbe0b; font-weight: 700; }
+    .footer-logo-text { font-size: 2.5rem; font-weight: 900; background: linear-gradient(90deg, #7fff90, #4680fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .footer-copyright { text-align: center; color: rgba(255, 255, 255, 0.4); margin-top: 50px; }
+
+    .reveal-up { animation: revealAnim 1s ease-out forwards; }
+    @keyframes revealAnim { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+        .admission-hero .content h1 { font-size: 2.2rem; }
+        .form-container { padding: 30px 20px; }
+    }
+</style>
+</body>
+</html>

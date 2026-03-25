@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.D.P.S Result</title>
+</head>
+<body>
+
+    <div id="card">
+        <div class="logo-placeholder">
+            <img src="WhatsApp Image 2026-02-04 at 18.53.25.jpeg" alt="School Logo">
+        </div>
+        <h2 style="color:var(--primary); margin:0;">KD PUBLIC SCHOOL</h2>
+        <p style="color:#666; margin-bottom:25px;">Official Result Portal 2026</p>
+        
+        <input type="number" id="roll" placeholder="Enter Roll No">
+        <select id="class">
+            <option value="">Select Class</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+        </select>
+        <button class="btn-view" onclick="generateResult()">CHECK RESULT</button>
+    </div>
+
+    <div id="marksheet-wrapper">
+        <div id="marksheet">
+            <div class="school-header">
+                <img src="WhatsApp Image 2026-02-04 at 18.53.25.jpeg" class="lofo">
+                <h1 class="school-name">KD PUBLIC SCHOOL</h1>
+                <p style="margin: 5px 0; color: rgb(21, 34, 0);">(Sangrampur, pachraur-bazar, Traiya (saran))</p>
+                <div style="background: green; color:white; display:inline-block; padding:5px 20px; border-radius: 4px; font-weight: bold;">ANNUAL REPORT CARD</div>
+            </div>
+
+            <div class="student-info">
+                <div>
+                    <strong>STUDENT NAME:</strong> <span id="out-name"></span><br>
+                    <strong>CLASS:</strong> <span id="out-class"></span>
+                </div>
+                <div style="text-align: right;">
+                    <strong>ROLL NO:</strong> <span id="out-roll"></span><br>
+                    <strong>SESSION:</strong> 2025-26
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Total marks</th>
+                        <th>Obtained marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+
+            <div class="all">
+                <div>TOTAL: <span id="out-total"></span>/700</div>
+                <div>FINAL GRADE: <span id="out-grade"></span></div>
+                <div>PERCENTAGE: <span id="out-per"></span>%</div>
+                
+            </div>
+
+            <div class="container">
+                <div>
+                    <h4 style="margin:0 0 10px 0; text-align: center; font-size: 14px;">GRADING SCALE</h4>
+                    <table style="font-size: 11px; margin: 0;">
+                        <tr><th>91-100</th><td>A1</td><th>81-90</th><td>A2</td></tr>
+                        <tr><th>71-80</th><td>B1</td><th>61-70</th><td>B2</td></tr>
+                        <tr><th>33-60</th><td>C</td><th>33-0</th><td>D</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <h4 style="margin:0 0 10px 0; text-align: center; font-size: 14px;">CHART-GRAPH</h4>
+                    <div class="graph" id="graph-area"></div>
+                </div>
+            </div>
+
+            <div class="signatures">
+                <div class="sig-box">Class Teacher</div>
+                <div class="sig-box">Principal Signature</div>
+            </div>
+        </div>
+
+        <div class="floating-controls">
+            <button class="btn-print" onclick="window.print()">SAVE PDF</button>
+            <button class="btn-print" style="background:#555; margin-left: 10px;" onclick="location.reload()">BACK</button>
+        </div>
+    </div>
+    <style>
+        
+       
+        .lofo {
+            height: 60px;
+            width: 60px;
+            mix-blend-mode: multiply;
+        }
+
+        * { box-sizing: border-box; 
+            -webkit-print-color-adjust: exact; 
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #card {
+            background: rgba(162, 243, 11, 0.479);
+            backdrop-filter: blur(10px);
+            width: 95%;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 5px rgb(241, 241, 241);
+            text-align: center;
+            animation: full 1000ms linear;
+        }
+        @keyframes full {
+            from{
+                border-radius: 70px 60px 90px 100px;
+                background: linear-gradient(green);
+            }
+            to {
+                border-radius: 10px;
+                background: linear-gradient(90deg,  rgb(6, 255, 201));
+            }
+        }
+
+        .logo-placeholder img {
+            height: 80px;
+            width: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            mix-blend-mode:;
+            border: 3px solid rgb(255, 136, 0);
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            animation: width 1s linear;
+        }
+        @keyframes width {
+            from{
+                width: 0px;
+                background: linear-gradient(90deg, rgb(255, 237, 237), rgb(239, 252, 239));
+            }
+        }
+
+        .btn-view {
+            width: 100%;
+            padding: 15px;
+            background: #2079ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #marksheet-wrapper {
+            display: none;
+            width: 100%;
+            padding: 10px;
+            max-width: 900px;
+        }
+
+        #marksheet {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 8px double rgb(0, 59, 23);
+            position: relative;
+            
+            height: 100%;
+        }
+
+        .school-header {
+            text-align: center;
+            border: 2px solid rgb(255, 166, 0);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .school-name { 
+            font-size: 28px; 
+            color: green; 
+            margin: 0; 
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px dashed #ccc;
+            font-size: 14px;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 15px 0; 
+            font-size: 14px; 
+        }
+        th { 
+            background: rgb(255, 196, 0); 
+            color: rgb(0, 0, 0); 
+            padding: 10px;
+            border: 1px solid black; 
+        }
+        td { 
+            border: 1px solid #ddd; 
+            padding: 8px; 
+            text-align: center; 
+        }
+
+        .all {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 10px;
+            font-weight: bold;
+            border: 2px solid yellowgreen;
+            margin: 20px 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .graph {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            padding: 5px;
+        }
+
+        .bar {
+            width: 15px;
+            background: green;
+            position: relative;
+        }
+
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 8px;
+            white-space: nowrap;
+        }
+
+        .signatures {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sig-box {
+            border-top: 1px solid #000;
+            width: 120px;
+            text-align: center;
+            padding-top: 5px;
+            font-size: 12px;
+        }
+
+        .floating-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .btn-print {
+            padding: 12px 25px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        @media screen and (max-width: 600px) {
+            .analysis-container { 
+                grid-template-columns: 1fr; 
+            }
+            .student-info {
+                grid-template-columns: 1fr; 
+            }
+            .school-name { 
+                font-size: 22px; 
+            }
+            #marksheet-view { 
+                padding: 10px; 
+                border-width: 4px; 
+            }
+        }
+
+        @media print {
+            .floating-controls, #portal-ui { 
+                display: none !important; 
+            }
+            body { 
+                background: white; 
+            }
+            #marksheet-wrapper { 
+                display: block !important; 
+                padding: 0; 
+            }
+            #marksheet-view { 
+                border-width: 2px; 
+                height: auto; 
+            }
+        }
+    </style>
+
+    <script>
+        const studentDatabase = [
+            {name: "lucky kumar",class: "7",roll: "7",marks: {"English": 34,"Science": 56,"Maths": 90,"S.S.T": 98,"Hindi": 89,"Computer": 80,"G.K": 89}}
+        ];
+
+        function getGrade(m) {
+            if (m >= 91) return "A1";
+            if (m >= 81) return "A2";
+            if (m >= 71) return "B1";
+            if (m >= 61) return "B2";
+            if (m >= 33) return "C";
+            return "D";
+        }
+
+        function generateResult() {
+            const rollInput = document.getElementById('roll').value;
+            const classInput = document.getElementById('class').value;
+
+            const student = studentDatabase.find(s => s.roll === rollInput && s.class === classInput);
+
+            if (student) {
+                document.getElementById('out-name').innerText = student.name.toUpperCase();
+                document.getElementById('out-roll').innerText = student.roll;
+                document.getElementById('out-class').innerText = student.class;
+
+                let tableHtml = "";
+                let graphHtml = "";
+                let totalObtained = 0;
+                let subjectCount = 0;
+
+                for (let subject in student.marks) {
+                    let score = student.marks[subject];
+                    totalObtained += score;
+                    subjectCount++;
+                    tableHtml += `<tr><td>${subject}</td><td>100</td><td>${score}</td><td>${getGrade(score)}</td></tr>`;
+                    
+                    let label = subject.substring(0, 3);
+                    graphHtml += `<div class="bar" style="height:${score}%" data-label="${label}"></div>`;
+                }
+
+                document.getElementById('table-body').innerHTML = tableHtml;
+                document.getElementById('graph-area').innerHTML = graphHtml;
+
+                const percentage = (totalObtained / (subjectCount * 100) * 100).toFixed(1);
+                document.getElementById('out-total').innerText = totalObtained;
+                document.getElementById('out-per').innerText = percentage;
+                document.getElementById('out-grade').innerText = getGrade(percentage);
+
+                document.getElementById('card').style.display = 'none';
+                document.getElementById('marksheet-wrapper').style.display = 'block';
+                window.scrollTo(0,0);
+            } else {
+                alert("student not found.");
+            }
+        }
+    </script>
+</body>
+</html>

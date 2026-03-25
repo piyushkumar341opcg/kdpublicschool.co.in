@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SchoolKart Pro | KD Public School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg: #050f10;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(90deg, #e5feff, #fdfb8c, rgb(255, 62, 3));
+            --neon-blue: #00f2ff;
+            --neon-green: #8ac926;
+            --accent-gold: #fdfb8c;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            padding-bottom: 100px;
+        }
+
+        /* --- NAVIGATION --- */
+        .yuru-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 15, 16, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: var(--border);
+            padding: 10px 5%;
+        }
+
+        .nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+        }
+
+        .dash-logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- SECTION TABS (Scrollable on Mobile) --- */
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+        .section-tabs::-webkit-scrollbar { display: none; }
+
+        .tab-link {
+            padding: 8px 20px;
+            background: var(--glass);
+            border: var(--border);
+            border-radius: 50px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+        .tab-link:hover, .tab-link.active {
+            background: var(--neon-blue);
+            color: #000;
+            font-weight: 600;
+            border-color: var(--neon-blue);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, rgba(26, 31, 12, 0.8), transparent);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin: 0;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        /* --- SEARCH --- */
+        .search-box {
+            max-width: 600px;
+            margin: -30px auto 40px;
+            padding: 0 20px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 15px 25px;
+            background: rgba(255,255,255,0.05);
+            border: var(--border);
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- GRID SYSTEM --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin: 60px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Mobile default */
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .product-grid { grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        }
+
+        /* --- PRODUCT CARDS --- */
+        .card {
+            background: var(--glass);
+            border: var(--border);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.08);
+            border-color: var(--neon-blue);
+            box-shadow: 0 15px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.3);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+        }
+
+        .card h3 { font-size: 1rem; margin: 10px 0; color: #eee; height: 40px; overflow: hidden;}
+        .card .price { font-size: 1.3rem; font-weight: 800; color: var(--accent-gold); margin-bottom: 15px; }
+
+        .btn-add {
+            background: var(--neon-blue);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-add:active { transform: scale(0.9); }
+
+        /* --- CART FAB --- */
+        .cart-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 70px; height: 70px;
+            background: #fff;
+            color: #000;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 1001;
+        }
+        .badge {
+            position: absolute; top: 0; right: 0;
+            background: #ff3e03; color: white;
+            width: 25px; height: 25px; border-radius: 50%;
+            font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- CART OVERLAY --- */
+        .cart-panel {
+            position: fixed; top: 0; right: -100%;
+            width: 100%; max-width: 450px; height: 100%;
+            background: rgba(5, 15, 16, 0.98);
+            backdrop-filter: blur(25px);
+            z-index: 2000;
+            padding: 40px 30px;
+            transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            border-left: var(--border);
+        }
+        .cart-panel.active { right: 0; }
+
+        .cart-item {
+            display: flex; justify-content: space-between;
+            padding: 15px; background: rgba(255,255,255,0.03);
+            border-radius: 15px; margin-bottom: 10px;
+        }
+
+        .checkout-input {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: rgba(255,255,255,0.05); border: var(--border);
+            border-radius: 15px; color: white; font-size: 16px;
+        }
+
+        .btn-checkout {
+            width: 100%; padding: 18px; background: var(--neon-green);
+            color: white; border: none; border-radius: 15px;
+            font-weight: 800; font-size: 1.1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="yuru-nav">
+        <div class="nav-top">
+            <div class="dash-logo">KD PUBLIC SCHOOL</div>
+            <div onclick="toggleCart()" style="position:relative; cursor:pointer;">
+                <i class="fa-solid fa-bag-shopping" style="font-size: 1.4rem;"></i>
+                <div class="badge" id="count-nav">0</div>
+            </div>
+        </div>
+        <div class="section-tabs">
+            <a href="#books" class="tab-link active">Books</a>
+            <a href="#uniform" class="tab-link">Uniforms</a>
+            <a href="#stationary" class="tab-link">Stationery</a>
+            <a href="#shoes" class="tab-link">Footwear</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>SCHOOL KART</h1>
+        <p style="letter-spacing: 3px; opacity: 0.5; font-size: 0.8rem; margin-top: 10px;">OFFICIAL ACADEMIC STORE</p>
+    </header>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by class or item name..." onkeyup="search()">
+    </div>
+
+    <main class="container">
+        <div id="books" class="section-title">📚 Academic Book Sets</div>
+        <div class="product-grid" id="books-grid"></div>
+
+        <div id="uniform" class="section-title">👔 Official Uniforms</div>
+        <div class="product-grid" id="uniform-grid"></div>
+
+        <div id="stationary" class="section-title">📓 Stationery & Notebooks</div>
+        <div class="product-grid" id="stationary-grid"></div>
+
+        <div id="shoes" class="section-title">👟 School Footwear</div>
+        <div class="product-grid" id="shoes-grid"></div>
+    </main>
+
+    <div class="cart-btn" onclick="toggleCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <div class="badge" id="count-fab">0</div>
+    </div>
+
+    <div class="cart-panel" id="cartPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+            <h2 style="margin:0; font-size:2rem; background: var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">My Cart</h2>
+            <i class="fa-solid fa-xmark" onclick="toggleCart()" style="font-size:1.5rem; cursor:pointer;"></i>
+        </div>
+        
+        <div id="cartItems" style="max-height: 40vh; overflow-y:auto; margin-bottom:20px;"></div>
+        
+        <div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:800; margin-bottom:30px;">
+            <span>Total:</span>
+            <span id="totalDisplay" style="color:var(--accent-gold);">₹0</span>
+        </div>
+
+        <div id="checkoutForm">
+            <input type="text" class="checkout-input" id="custName" placeholder="Full Student Name">
+            <input type="tel" class="checkout-input" id="custPhone" placeholder="Parent WhatsApp Number">
+            <textarea class="checkout-input" id="custAddr" placeholder="Complete Home Address" rows="3"></textarea>
+            <button class="btn-checkout" onclick="placeOrder()">Place Order on WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            // BOOKS
+            { id: 1, cat: 'books', name: "Nursery Set", price: 550, icon: "🎒" },
+            { id: 2, cat: 'books', name: "LKG Set", price: 650, icon: "📚" },
+            { id: 3, cat: 'books', name: "UKG Set", price: 750, icon: "📖" },
+            { id: 4, cat: 'books', name: "Class 1 Set", price: 1100, icon: "📒" },
+            { id: 5, cat: 'books', name: "Class 2 Set", price: 1150, icon: "📗" },
+            { id: 6, cat: 'books', name: "Class 3 Set", price: 1200, icon: "📘" },
+            { id: 7, cat: 'books', name: "Class 4 Set", price: 1300, icon: "📙" },
+            { id: 8, cat: 'books', name: "Class 5 Set", price: 1350, icon: "📓" },
+            { id: 9, cat: 'books', name: "Class 6 Set", price: 1550, icon: "📝" },
+            { id: 10, cat: 'books', name: "Class 7 Set", price: 1600, icon: "🖋️" },
+            { id: 11, cat: 'books', name: "Class 8 Set", price: 1750, icon: "📂" },
+            { id: 12, cat: 'books', name: "Class 9 Set", price: 1950, icon: "🧪" },
+            { id: 13, cat: 'books', name: "Class 10 Set", price: 2100, icon: "🔬" },
+            
+            // UNIFORMS
+            { id: 14, cat: 'uniform', name: "Full Uniform Set", price: 1200, icon: "🧥" },
+            { id: 15, cat: 'uniform', name: "School Tie", price: 80, icon: "👔" },
+            { id: 16, cat: 'uniform', name: "Leather Belt", price: 120, icon: "🎗️" },
+            { id: 17, cat: 'uniform', name: "Full Socks (Pair)", price: 60, icon: "🧦" },
+            { id: 18, cat: 'uniform', name: "Winter Blazer", price: 1500, icon: "🧤" },
+
+            // STATIONARY
+            { id: 19, cat: 'stationary', name: "Notebook Set (12)", price: 480, icon: "📓" },
+            { id: 20, cat: 'stationary', name: "School Diary", price: 150, icon: "📅" },
+            { id: 21, cat: 'stationary', name: "Stationery Kit", price: 250, icon: "✏️" },
+
+            // SHOES
+            { id: 22, cat: 'shoes', name: "Black Shoes", price: 650, icon: "👞" },
+            { id: 23, cat: 'shoes', name: "White PT Shoes", price: 600, icon: "👟" }
+        ];
+
+        let cart = [];
+
+        function render() {
+            const sections = ['books', 'uniform', 'stationary', 'shoes'];
+            sections.forEach(sec => {
+                const grid = document.getElementById(`${sec}-grid`);
+                grid.innerHTML = products
+                    .filter(p => p.cat === sec)
+                    .map(p => `
+                        <div class="card" data-name="${p.name.toLowerCase()}">
+                            <div class="icon-box">${p.icon}</div>
+                            <h3>${p.name}</h3>
+                            <div class="price">₹${p.price}</div>
+                            <button class="btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+                        </div>
+                    `).join('');
+            });
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            // Pulse Effect
+            const fab = document.querySelector('.cart-btn');
+            fab.style.transform = "scale(1.2)";
+            setTimeout(() => fab.style.transform = "scale(1)", 200);
+        }
+
+        function updateCart() {
+            document.getElementById('count-nav').innerText = cart.length;
+            document.getElementById('count-fab').innerText = cart.length;
+            
+            const list = document.getElementById('cartItems');
+            let total = 0;
+            list.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>₹${item.price} <i class="fa-solid fa-trash-can" onclick="remove(${index})" style="color:#ff3e03; margin-left:15px; cursor:pointer;"></i></span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('totalDisplay').innerText = '₹' + total;
+        }
+
+        function remove(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartPanel').classList.toggle('active');
+        }
+
+        function search() {
+            const val = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = card.dataset.name.includes(val) ? 'flex' : 'none';
+            });
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const addr = document.getElementById('custAddr').value;
+
+            if(!name || !phone || !addr || cart.length === 0) return alert("Complete details and add items!");
+
+            const itemList = cart.map(i => i.name).join('%0A- ');
+            const total = cart.reduce((a, b) => a + b.price, 0);
+            
+            const text = `*NEW ORDER - KD PUBLIC SCHOOL*%0A%0A*Student:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A%0A*Items:*%0A- ${itemList}%0A%0A*Total Amount:* ₹${total}`;
+            window.open(`https://wa.me/918969447964?text=${text}`);
+        }
+
+        render();
+    </script>
+</body>
+</html>

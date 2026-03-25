@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - KD PUBLIC SCHOOL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL & IMPORTED SITE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background: #f4f7f6;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        /* --- NAVBAR (Copied from index.html for consistency) --- */
+        .yuru-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(45deg, rgb(7, 34, 37), rgba(7, 34, 37, 0.8));
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-container {
+            width: 90%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .gty { height: 60px; border-radius: 50%; }
+        .dash-logo {
+            font-size: 25px;
+            font-weight: 700;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background: linear-gradient(90deg, #beb85c, #ddffa7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        
+        /* Hamburger Menu */
+        .menu-control { display: none; }
+        .hamburger-btn {
+            position: relative;
+            z-index: 10001;
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .line {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+        .full-screen-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            border-bottom-left-radius: 20px;
+            padding: 15px;
+            width: 100%;
+            height: fit-content;
+            background: rgba(43, 43, 43, 0.9);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: circle(0% at 92% 5%);
+            transition: clip-path 0.8s ease-in-out;
+            z-index: 10000;
+        }
+        .menu-control:checked ~ .full-screen-menu { clip-path: circle(150% at 92% 5%); }
+        .menu-control:checked ~ .hamburger-btn .line.t { transform: translateY(11px) rotate(45deg); background: #ff0000; }
+        .menu-control:checked ~ .hamburger-btn .line.m { opacity: 0; }
+        .menu-control:checked ~ .hamburger-btn .line.b { transform: translateY(-11px) rotate(-45deg); background: #ff0000; }
+        .menu-links { list-style: none; text-align: center; padding: 40px 0; }
+        .menu-links li { margin: 25px 0; }
+        .menu-links a {
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .apply-link {
+            background: #3a86ff;
+            color: #ffffff !important;
+            padding: 10px 40px;
+            border-radius: 50px;
+            font-size: 1.5rem !important;
+        }
+
+        /* --- PAGE HEADER --- */
+        .section-title { 
+            text-align: center; 
+            font-size: 2.8rem; 
+            margin: 120px 0 20px 0; /* Clears fixed nav */
+            background: linear-gradient(90deg, #00f7ff, #ff00b3, rgb(208, 255, 0));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;  
+            font-weight: 900;
+        }
+        .tagline {
+            text-align: center;
+            color: #555;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        /* --- MODERN SLIDER --- */
+        .slider-container {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            height: 450px;
+            margin: 0 auto 50px auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 5px solid white;
+        }
+        .slides {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            height: 100%;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10;
+        }
+        .slider-btn:hover { background: #ffbe0b; color: black; }
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        /* --- GALLERY GRID --- */
+        .gallery-wrapper { padding: 0 8%; margin-bottom: 50px; }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .box {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            cursor: pointer;
+            background: white;
+            border: 5px solid white;
+        }
+        .box:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(58, 134, 255, 0.4);
+        }
+        .box img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .box:hover img { transform: scale(1.1); }
+
+        /* --- UPLOAD SECTION --- */
+        .upload-box {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .lucy-btn {
+            background: linear-gradient(135deg, #ffbe0b, #ff8f00);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 190, 11, 0.3);
+        }
+        .lucy-btn:hover { transform: translateY(-5px); }
+        .upload-btn-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        /* --- LIGHTBOX (Glassmorphism) --- */
+        .js-lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .js-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        .js-lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .js-lightbox .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .js-lightbox .close-btn:hover { color: #ff0000; transform: scale(1.2); }
+
+        /* --- BOTTOM NAV (Glassmorphism) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 9990;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+        .bottom-nav a {
+            color: #555;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .bottom-nav a i {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .bottom-nav a:hover, .bottom-nav a.active {
+            color: #3a86ff;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="yuru-nav">
+        <div class="nav-container">
+            <img class="gty" src="WhatsApp Image 2026-01-20 at 18.42.23.jpeg" alt="Logo">
+            <div class="dash-logo">K.D PUBLIC SCHOOL</div>
+            
+            <input type="checkbox" id="menu-control" class="menu-control">
+            <label for="menu-control" class="hamburger-btn">
+                <span class="line t"></span>
+                <span class="line m"></span>
+                <span class="line b"></span>
+            </label>
+
+            <div class="full-screen-menu">
+                <ul class="menu-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="result.html">Result</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="admisson.html" class="apply-link">Apply Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="section-title">School Gallery</h1>
+    <p class="tagline">One right decision can change your child's life</p>
+
+    <div class="slider-container">
+        <button class="slider-btn prev-btn" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="slides" id="slideTrack">
+            <div class="slide"><img src="f:\KD PUBLLIC SCHOOL\WhatsApp Image 2026-02-01 at 19.55.36.jpeg" alt="School"></div>
+            <div class="slide"><img src="IMG-20260208-WA0036 (2).jpg" alt="Gallery Image 1"></div>
+            <div class="slide"><img src="IMG-20260208-WA0052 (2).jpg" alt="Gallery Image 2"></div>
+            <div class="slide"><img src="IMG-20260208-WA0003 (2).jpg" alt="Gallery Image 3"></div>
+        </div>
+        <button class="slider-btn next-btn" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="gallery-wrapper">
+        <div class="gallery" id="galleryGrid">
+            <div class="box"><img src="IMG-20260208-WA0003 (2).jpg" alt="Gallery"></div>
+            <div class="box"><img src="IMG-20260208-WA0028 (2).jpg" alt="Gallery"></div>
+            <div class="box"><img src="image03.jpg" alt="Gallery"></div>
+            <div class="box"><img src="image02.jpg" alt="Gallery"></div>
+            <div class="box"><img src="f:\KD PUBLLIC SCHOOL\WhatsApp Image 2026-02-01 at 19.55.36.jpeg" alt="Gallery"></div>
+        </div>
+
+        <div class="upload-box">
+            <div class="upload-btn-wrapper">
+                <button class="lucy-btn"><i class="fas fa-cloud-upload-alt"></i> Upload New Photo</button>
+                <input type="file" id="upload" accept="image/*">
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="index.html"><i class="fas fa-home"></i>Home</a>
+        <a href="gallery.html" class="active"><i class="fas fa-image"></i>Gallery</a>
+        <a href="#"><i class="fas fa-photo-video"></i>Photos</a>
+        <a href="#"><i class="fas fa-folder"></i>Albums</a>
+    </div>
+
+    <div class="js-lightbox" id="lightbox">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        <img id="lightboxImg" src="" alt="Popup Image">
+    </div>
+
+    <script>
+        // --- Slider Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slideTrack = document.getElementById('slideTrack');
+        const totalSlides = slides.length;
+
+        function updateSlider() {
+            slideTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateSlider();
+        }
+
+        // Optional: Auto-play slider every 5 seconds
+        setInterval(() => { moveSlide(1); }, 5000);
+
+        // --- Lightbox Logic ---
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const closeBtn = document.getElementById("closeBtn");
+        const galleryGrid = document.getElementById("galleryGrid");
+
+        // Function to bind click events to images (useful for newly uploaded ones too)
+        function attachLightboxEvents() {
+            const images = document.querySelectorAll(".gallery .box img");
+            images.forEach(img => {
+                img.onclick = () => {
+                    lightboxImg.src = img.src;
+                    lightbox.classList.add("active");
+                };
+            });
+        }
+        
+        // Initial binding
+        attachLightboxEvents();
+
+        // Close Lightbox
+        closeBtn.onclick = () => lightbox.classList.remove("active");
+        lightbox.onclick = (e) => {
+            if (e.target !== lightboxImg) {
+                lightbox.classList.remove("active");
+            }
+        };
+
+        // --- Image Upload Logic ---
+        const uploadInput = document.getElementById("upload");
+
+        uploadInput.addEventListener("change", function(e){
+            const file = e.target.files[0];
+            if(file){
+                // Create new image container
+                const newImg = document.createElement("img");
+                newImg.src = URL.createObjectURL(file);
+                
+                const newBox = document.createElement("div");
+                newBox.classList.add("box");
+                newBox.appendChild(newImg);
+
+                // Add to gallery
+                galleryGrid.appendChild(newBox);
+
+                // Re-bind lightbox clicks so the new image works
+                attachLightboxEvents();
+            }
+        });
+    </script>
+</body>
+</html>

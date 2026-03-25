@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports - KD PUBLIC SCHOOL</title>
+</head>
+<body>
+    <nav class="yuru-nav">
+        <div class="nav-container">
+            <img class="gty" src="WhatsApp Image 2026-01-20 at 18.42.23.jpeg" alt="Logo">
+            <div class="dash-logo">
+                K.D PUBLIC SCHOOL
+            </div>
+            
+            <input type="checkbox" id="menu-control" class="menu-control">
+            
+            <label for="menu-control" class="hamburger-btn">
+                <span class="line t"></span>
+                <span class="line m"></span>
+                <span class="line b"></span>
+            </label>
+
+            <div class="full-screen-menu">
+                <div class="menu-bg-shape"></div>
+                <ul class="menu-links">
+                    <li><a href="index.html" data-text="Home">Home</a></li>
+                    <li><a href="about.html" data-text="About">About</a></li>
+                    <li><a href="result.html" data-text="Result">Result</a></li>
+                    <li><a href="sports.html" data-text="Sports">Sports</a></li>
+                    <li><a href="admission.html" data-text="Apply Now" class="apply-link">Apply Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="sports-hero">
+        <div class="overlay"></div>
+        <div class="content">
+            <p class="subtitle">Physical Education & Athletics</p>
+            <h1>Champions Are Made Here<br>Sports at KDPS</h1>
+        </div>
+    </section>
+
+    <section class="event-banner reveal-up">
+        <div class="banner-inner">
+            <h2>🏆 Annual Sports Week</h2>
+            <p>Every year in February / March, we host our grand Annual Sports Week. Get ready to compete, win medals, and show your team spirit!</p>
+            <a href="#games" class="check-btn">View Our Games ▾</a>
+        </div>
+    </section>
+
+    <section id="games" class="games-section">
+        <h2 class="section-title">Our Sports Facilities</h2>
+        <div class="games-grid">
+            
+            <div class="game-card reveal-up">
+                <div class="game-icon">🏏</div>
+                <h3>Cricket</h3>
+                <p>We have specialized cricket kits and a dedicated pitch for our students to practice their batting and bowling skills.</p>
+            </div>
+
+            <div class="game-card reveal-up">
+                <div class="game-icon">⚽</div>
+                <h3>Football</h3>
+                <p>A large playground where students can build teamwork, stamina, and agility through daily football matches.</p>
+            </div>
+
+            <div class="game-card reveal-up">
+                <div class="game-icon">🏀</div>
+                <h3>Basketball</h3>
+                <p>Proper courts and hoops for students to practice shooting, dribbling, and competitive play.</p>
+            </div>
+
+            <div class="game-card reveal-up">
+                <div class="game-icon">🏸</div>
+                <h3>Badminton</h3>
+                <p>Indoor and outdoor setups for singles and doubles matches to improve focus and quick reflexes.</p>
+            </div>
+
+            <div class="game-card reveal-up">
+                <div class="game-icon">🏃‍♂️</div>
+                <h3>Athletics</h3>
+                <p>Running tracks for 100m sprints, relay races, and long jumps during our annual sports competitions.</p>
+            </div>
+
+            <div class="game-card reveal-up">
+                <div class="game-icon">♟️</div>
+                <h3>Indoor Games</h3>
+                <p>Chess, carrom, and table tennis facilities for students to sharpen their minds and strategic thinking.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-contact-bar">
+            <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <div class="contact-text">
+                    <span class="contact-label">Call Us</span>
+                    <span class="contact-info">+918969447964</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <div class="contact-text">
+                    <span class="contact-label">Email Us</span>
+                    <span class="contact-info">kdpspachraur@gmail.com</span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div class="contact-text">
+                    <span class="contact-label">Visit Us</span>
+                    <span class="contact-info">Amnour-Traiya Road, City Pacraur, India (Bihar-Saran)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main-grid">
+            <div class="footer-brand-column">
+                <h2 class="footer-logo-text">K.D PUBLIC SCHOOL</h2>
+                <p class="footer-description">We provide quality Education since 2017</p>
+                <div class="newsletter-nothing">
+                    <input type="email" placeholder="Enter your email" class="email-input">
+                    <button class="lucy-btn">Sign in</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 KD PUBLIC SCHOOL. By L.S.P.</p>
+        </div>
+    </footer>
+
+</body>
+<style>
+    /* ========== CORE STYLES FROM HOME PAGE ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; scroll-behavior: smooth; }
+    body { background: #050f10; color: white; }
+    
+    .yuru-nav { position: fixed; top: 0; width: 100%; height: 80px; background: linear-gradient(45deg, rgb(7, 34, 37), transparent); z-index: 9999; display: flex; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+    .nav-container { width: 90%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .gty { height: 70px; border-radius: 99px; }
+    .dash-logo { font-size: 30px; font-weight: 700; background:linear-gradient(90deg,#beb85c,#ddffa7); -webkit-background-clip:text; -webkit-text-fill-color: transparent; letter-spacing: -1px; }
+    
+    .menu-control { display: none; }
+    .hamburger-btn { position: relative; z-index: 10001; width: 35px; height: 25px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+    .line { display: block; width: 100%; height: 3px; background: #ffffff; border-radius: 10px; transition: transform 0.4s, opacity 0.3s; }
+    
+    .full-screen-menu { position: fixed; top: 0; right: 0; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; padding: 15px; width: 100%; height: fit-content; background:rgba(255, 255, 255, 0.9); display: flex; backdrop-filter: blur(10px); align-items: center; justify-content: center; clip-path: circle(0% at 92% 5%); transition: clip-path 0.8s; z-index: 10000; }
+    .menu-control:checked ~ .full-screen-menu { clip-path: circle(150% at 92% 5%); }
+    .menu-control:checked ~ .hamburger-btn .line.t { transform: translateY(11px) rotate(45deg); background: #006eff; }
+    .menu-control:checked ~ .hamburger-btn .line.m { opacity: 0; transform: translateX(20px); }
+    .menu-control:checked ~ .hamburger-btn .line.b { transform: translateY(-11px) rotate(-45deg); background: #006eff; }
+    
+    .menu-links { list-style: none; text-align: center; }
+    .menu-links li { margin: 25px 0; opacity: 0; transform: translateY(30px); transition: 0.4s; }
+    .menu-control:checked ~ .full-screen-menu li { opacity: 1; transform: translateY(0); }
+    .menu-links a { text-decoration: none; font-size: 2.5rem; font-weight: 800; color: #000; position: relative; transition: 0.3s; }
+    .menu-links a::before { content: attr(data-text); position: absolute; top: 0; left: 0; width: 0; background: linear-gradient(90deg, rgb(0, 225, 255), rgb(234, 0, 255), rgb(255, 153, 0)); -webkit-background-clip:text; -webkit-text-fill-color: transparent; overflow: hidden; transition: 0.5s; white-space: nowrap; }
+    .menu-links a:hover::before { width: 100%; }
+    .apply-link { background: #3a86ff; color: #ffffff !important; padding: 10px 40px; border-radius: 50px; font-size: 1.5rem !important; }
+
+    @media (min-width: 1024px) { .hamburger-btn, .full-screen-menu { display: none; } }
+
+    /* ========== SPORTS HERO STYLES ========== */
+    .sports-hero { position: relative; height: 55vh; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #050f10, #14281d); border-bottom: 2px solid #8ac926; margin-top: 80px; }
+    .sports-hero .content h1 { font-size: 4rem; line-height: 1.2; background:linear-gradient(90deg,#a8ff78,#78ffd6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .subtitle { background: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; display: inline-block; margin-bottom: 15px; color: #a8ff78; border: 1px solid #a8ff78; }
+
+    /* ========== EVENT BANNER ========== */
+    .event-banner { background: linear-gradient(135deg, #fb5607, #ffbe0b); padding: 60px 5%; margin: -40px 5% 40px 5%; border-radius: 40px; text-align: center; position: relative; z-index: 10; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .event-banner h2 { font-size: 2.5rem; color: #000; margin-bottom: 15px; font-weight: 900; }
+    .event-banner p { color: #1a1a1a; font-size: 1.1rem; max-width: 700px; margin: 0 auto 25px auto; font-weight: 600; }
+    .check-btn { background: #000; color: white; padding: 15px 40px; border-radius: 50px; display: inline-block; cursor: pointer; text-decoration: none; font-weight: bold; transition: 0.3s; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); }
+    .check-btn:hover { background: #3a86ff; transform: translateY(-5px); }
+
+    /* ========== GAMES GRID STYLES ========== */
+    .games-section { padding: 60px 8%; text-align: center; background: linear-gradient(rgba(255, 255, 255, 0.05), transparent); backdrop-filter: blur(10px); }
+    .section-title { font-size: 2.8rem; margin-bottom: 50px; background:linear-gradient(90deg,#00f7ff,#ff00b3, rgb(208, 255, 0)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    .game-card { background: rgb(20, 20, 20); border-radius: 30px; padding: 40px 25px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); transition: 0.4s; color: white; display: flex; flex-direction: column; align-items: center; }
+    
+    .game-card:nth-child(1):hover { box-shadow: 0 0 30px #3a86ff; border-color: #3a86ff; transform: translateY(-15px); }
+    .game-card:nth-child(2):hover { box-shadow: 0 0 30px #8ac926; border-color: #8ac926; transform: translateY(-15px); }
+    .game-card:nth-child(3):hover { box-shadow: 0 0 30px #fb5607; border-color: #fb5607; transform: translateY(-15px); }
+    .game-card:nth-child(4):hover { box-shadow: 0 0 30px #ff00ea; border-color: #ff00ea; transform: translateY(-15px); }
+    .game-card:nth-child(5):hover { box-shadow: 0 0 30px #ffea00; border-color: #ffea00; transform: translateY(-15px); }
+    .game-card:nth-child(6):hover { box-shadow: 0 0 30px #00f2ff; border-color: #00f2ff; transform: translateY(-15px); }
+
+    .game-icon { font-size: 4rem; margin-bottom: 20px; transition: 0.4s ease-in-out; background: rgba(255,255,255,0.05); width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .game-card:hover .game-icon { transform: scale(1.2) rotate(10deg); }
+    .game-card h3 { font-size: 1.8rem; margin-bottom: 10px; font-weight: 800; letter-spacing: 1px; }
+    .game-card p { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+    /* ========== FOOTER STYLES ========== */
+    footer { background: #050f10; padding: 100px 8% 40px 8%; border-top: 4px solid #ffbe0b; }
+    .footer-contact-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; background: rgba(255, 255, 255, 0.03); padding: 40px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); margin-bottom: 80px; }
+    .contact-item { display: flex; align-items: center; gap: 20px; }
+    .contact-icon { font-size: 2rem; background: linear-gradient(135deg, #ffbe0b, #ff8f00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .contact-label { display: block; font-size: 0.8rem; color: #ffbe0b; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+    .contact-info { font-size: 1.1rem; font-weight: 500; }
+    .footer-logo-text { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; background: linear-gradient(90deg, #7fff90, #4680fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .footer-description { color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; }
+    
+    .newsletter-nothing { display: flex; gap: 15px; max-width: 400px; }
+    .email-input { flex: 1; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 15px; color: white; outline: none; transition: 0.3s; }
+    .email-input:focus { border-color: #ffc002; background: rgb(39, 39, 39); }
+    .lucy-btn { background: #ffbe0b; color: #000; border: none; padding: 0 25px; border-radius: 15px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+    .lucy-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 190, 11, 0.3); }
+    .footer-copyright { text-align: center; color: rgba(255, 255, 255, 0.4); font-size: 0.9rem; margin-top: 50px; }
+
+    /* Animations */
+    .reveal-up { animation: revealAnim 0.8s ease-out forwards; opacity: 0; }
+    @keyframes revealAnim { from { opacity: 0; transform: translateY(60px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (max-width: 768px) {
+        .sports-hero .content h1 { font-size: 2.5rem; }
+        .event-banner h2 { font-size: 2rem; }
+        .game-card { padding: 30px 20px; }
+        .event-banner { padding: 40px 5%; margin: -30px 5% 30px 5%; }
+    }
+</style>
+</html>
